@@ -22,7 +22,8 @@ for (const name of clips) {
   const group = loader.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), '');
   const clip = group.animations[0];
   const frames = Math.max(2, Math.round(clip.duration * FPS) + 1);
-  const quats = [], poss = [];
+  const quats = [];
+  const poss = [];
   for (const track of clip.tracks) {
     const [node, prop] = track.name.split('.');
     if (!node.startsWith('Bip01')) continue; // skip 3ds Max helper objects
@@ -37,10 +38,18 @@ for (const name of clips) {
       const v = interp.evaluate(Math.min(f / FPS, clip.duration));
       let [x, y, z, w] = v;
       const len = Math.hypot(x, y, z, w) || 1;
-      if (w < 0) { x = -x; y = -y; z = -z; w = -w; } // keep one hemisphere so quantising is stable
+      // keep one hemisphere so quantising is stable
+      if (w < 0) {
+        x = -x;
+        y = -y;
+        z = -z;
+        w = -w;
+      }
       const o = (ti * frames + f) * 4;
-      qData[o] = Math.round((x / len) * 32767); qData[o + 1] = Math.round((y / len) * 32767);
-      qData[o + 2] = Math.round((z / len) * 32767); qData[o + 3] = Math.round((w / len) * 32767);
+      qData[o] = Math.round((x / len) * 32767);
+      qData[o + 1] = Math.round((y / len) * 32767);
+      qData[o + 2] = Math.round((z / len) * 32767);
+      qData[o + 3] = Math.round((w / len) * 32767);
     }
   });
   poss.forEach(({ track }, ti) => {
@@ -52,9 +61,20 @@ for (const name of clips) {
   });
   const qBytes = Buffer.from(qData.buffer);
   const pad = Buffer.alloc((4 - (qBytes.length % 4)) % 4);
-  fs.writeFileSync(path.join(outDir, name + '.bin'), Buffer.concat([qBytes, pad, Buffer.from(pData.buffer)]));
-  manifest[name] = { duration: +(frames - 1) / FPS, fps: FPS, frames, q: quats.map((t) => t.node), p: poss.map((t) => t.node), pOffset: qBytes.length + pad.length };
-  console.log(`  ${name}: ${frames} frames, ${quats.length} bones, ${((qBytes.length + pData.byteLength) / 1024).toFixed(0)} KB`);
+  fs.writeFileSync(
+    path.join(outDir, name + '.bin'),
+    Buffer.concat([qBytes, pad, Buffer.from(pData.buffer)]),
+  );
+  manifest[name] = {
+    duration: +(frames - 1) / FPS,
+    fps: FPS,
+    frames,
+    q: quats.map((t) => t.node),
+    p: poss.map((t) => t.node),
+    pOffset: qBytes.length + pad.length,
+  };
+  const kb = ((qBytes.length + pData.byteLength) / 1024).toFixed(0);
+  console.log(`  ${name}: ${frames} frames, ${quats.length} bones, ${kb} KB`);
 }
 fs.writeFileSync(path.join(outDir, 'anims.json'), JSON.stringify(manifest));
 console.log(`Baked ${clips.length} clips into assets/anims`);

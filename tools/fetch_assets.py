@@ -8,6 +8,7 @@ Run from the center-stage folder:
 Then bake the animations (needs Node.js):
     cd tools && npm install && node bake_anims.mjs
 """
+
 import json
 import os
 import re
@@ -24,15 +25,27 @@ CACHE = os.path.join(ROOT, "tools", ".cache")
 RB_RAW = "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets"
 RB_API = "https://api.github.com/repos/microsoft/Microsoft-Rocketbox/contents/Assets"
 
-AVATARS = [f"Female_Adult_{i:02d}" for i in range(1, 11)] + [f"Male_Adult_{i:02d}" for i in range(1, 11)]
+AVATARS = [f"Female_Adult_{i:02d}" for i in range(1, 11)] + [
+    f"Male_Adult_{i:02d}" for i in range(1, 11)
+]
 
 ANIMS = [
     # in a theatre seat
-    "sit_chair_idle_neutral_01", "sit_chair_idle_neutral_02", "sit_chair_idle_relaxed_01", "sit_chair_breathe_01",
-    "sit_chair_idle_look_around", "sit_chair_idle_yawn", "sit_chair_idle_scratch_head", "sit_chair_idle_touch_face",
-    "sit_chair_idle_cough", "sit_chair_gestic_thoughtful",
+    "sit_chair_idle_neutral_01",
+    "sit_chair_idle_neutral_02",
+    "sit_chair_idle_relaxed_01",
+    "sit_chair_breathe_01",
+    "sit_chair_idle_look_around",
+    "sit_chair_idle_yawn",
+    "sit_chair_idle_scratch_head",
+    "sit_chair_idle_touch_face",
+    "sit_chair_idle_cough",
+    "sit_chair_gestic_thoughtful",
     # reactions
-    "claphands_01", "claphands_02", "cell_phone_textmessage", "cheer_03",
+    "claphands_01",
+    "claphands_02",
+    "cell_phone_textmessage",
+    "cheer_03",
 ]
 
 PH_TEXTURES = ["velour_velvet", "rosewood_veneer1", "wood_floor", "dirty_carpet"]
@@ -40,7 +53,9 @@ PH_HDRIS = ["theater_02"]
 
 
 def get(url, retries=3):
-    req = urllib.request.Request(url, headers={"User-Agent": "center-stage-asset-fetch"})
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "center-stage-asset-fetch"}
+    )
     tok = os.environ.get("GITHUB_TOKEN")
     if tok and "api.github.com" in url:
         req.add_header("Authorization", f"Bearer {tok}")
@@ -72,7 +87,10 @@ TEX_RE = re.compile(r"^(\w+?)_(body|head|opacity)_(color|normal)\.tga$", re.I)
 
 def fetch_avatar(name):
     out = os.path.join(ASSETS, "avatars", name)
-    fetch_to(f"{RB_RAW}/Avatars/Adults/{name}/Export/{name}.fbx", os.path.join(out, f"{name}.fbx"))
+    fetch_to(
+        f"{RB_RAW}/Avatars/Adults/{name}/Export/{name}.fbx",
+        os.path.join(out, f"{name}.fbx"),
+    )
     listing = json.loads(get(f"{RB_API}/Avatars/Adults/{name}/Textures"))
     textures = {}
     for item in listing:
@@ -91,15 +109,26 @@ def fetch_avatar(name):
         if os.path.exists(dest_path):
             continue
         im = Image.open(BytesIO(get(item["download_url"])))
-        im = im.convert("RGBA" if fmt == "PNG" else "RGB").resize((size, size), Image.LANCZOS)
-        im.save(dest_path, fmt, **({"optimize": True} if fmt == "PNG" else {"quality": 86}))
+        im = im.convert("RGBA" if fmt == "PNG" else "RGB").resize(
+            (size, size), Image.LANCZOS
+        )
+        im.save(
+            dest_path, fmt, **({"optimize": True} if fmt == "PNG" else {"quality": 86})
+        )
     print("  person", name)
-    return {"name": name, "gender": "f" if name.startswith("Female") else "m", "fbx": f"{name}.fbx", "textures": textures}
+    return {
+        "name": name,
+        "gender": "f" if name.startswith("Female") else "m",
+        "fbx": f"{name}.fbx",
+        "textures": textures,
+    }
 
 
 def fetch_anim(clip):
     path = os.path.join(CACHE, "anims", clip + ".fbx")
-    fetch_to(f"{RB_RAW}/Animations/all_animations_max_motextr_static/{clip}.max.fbx", path)
+    fetch_to(
+        f"{RB_RAW}/Animations/all_animations_max_motextr_static/{clip}.max.fbx", path
+    )
     return clip
 
 
@@ -107,7 +136,11 @@ def fetch_anim(clip):
 def fetch_texture(asset):
     files = json.loads(get(f"https://api.polyhaven.com/files/{asset}"))
     out = os.path.join(ASSETS, "textures", asset)
-    for key, dest in (("Diffuse", "diff.jpg"), ("nor_gl", "nor.jpg"), ("arm", "arm.jpg")):
+    for key, dest in (
+        ("Diffuse", "diff.jpg"),
+        ("nor_gl", "nor.jpg"),
+        ("arm", "arm.jpg"),
+    ):
         if key in files:
             fetch_to(files[key]["1k"]["jpg"]["url"], os.path.join(out, dest))
     print("  material", asset)
@@ -115,7 +148,9 @@ def fetch_texture(asset):
 
 def fetch_hdri(asset):
     files = json.loads(get(f"https://api.polyhaven.com/files/{asset}"))
-    fetch_to(files["hdri"]["1k"]["hdr"]["url"], os.path.join(ASSETS, "hdri", f"{asset}.hdr"))
+    fetch_to(
+        files["hdri"]["1k"]["hdr"]["url"], os.path.join(ASSETS, "hdri", f"{asset}.hdr")
+    )
     print("  lighting", asset)
 
 
@@ -134,7 +169,9 @@ def main():
         list(pool.map(fetch_hdri, PH_HDRIS))
     with open(os.path.join(CACHE, "anim_list.json"), "w") as f:
         json.dump(clips, f)
-    print("Done. Now bake the animations: cd tools && npm install && node bake_anims.mjs")
+    print(
+        "Done. Now bake the animations: cd tools && npm install && node bake_anims.mjs"
+    )
 
 
 if __name__ == "__main__":
