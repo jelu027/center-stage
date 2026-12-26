@@ -117,6 +117,7 @@ function frame() {
   if (session.phase === 'live') updateLive(dt);
   direct(dt);
   updateCamera(theatre.cam, dt, clock.elapsedTime);
+  theatre.doors.update(dt);
   for (const p of stage.people) p.update(dt, camera.position);
   renderer.render(scene, camera);
 }

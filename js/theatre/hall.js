@@ -19,22 +19,29 @@ function curtain(g, material, w, h, x, y, z) {
   g.add(mesh);
 }
 
-function exitSigns(g) {
-  const tex = canvasTex(256, 96, (c, w, h) => {
-    c.fillStyle = '#0a3d1c';
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = '#5dff9a';
-    c.font = 'bold 64px Arial';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText('EXIT', w / 2, h / 2 + 4);
+let exitMaterial = null;
+// A green EXIT sign facing into the hall.
+export function exitSign(g, x, y, z, ry = 0, width = 0.9) {
+  exitMaterial ??= new THREE.MeshBasicMaterial({
+    fog: false,
+    map: canvasTex(256, 96, (c, w, h) => {
+      c.fillStyle = '#0a3d1c';
+      c.fillRect(0, 0, w, h);
+      c.fillStyle = '#5dff9a';
+      c.font = 'bold 64px Arial';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('EXIT', w / 2, h / 2 + 4);
+    }),
   });
-  const material = new THREE.MeshBasicMaterial({ map: tex, fog: false });
-  for (const x of [-8.5, 8.5]) {
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.34), material);
-    sign.position.set(x, FLOOR_Y + 6.2, -25.9);
-    g.add(sign);
-  }
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(width, width * 0.38), exitMaterial);
+  sign.position.set(x, y, z);
+  sign.rotation.y = ry;
+  g.add(sign);
+}
+
+function exitSigns(g) {
+  for (const x of [-8.5, 8.5]) exitSign(g, x, FLOOR_Y + 6.2, -25.9);
 }
 
 export function buildHall(g) {

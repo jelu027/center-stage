@@ -1,9 +1,10 @@
 // One audience member: a cloned avatar sitting in a seat, with seated animations,
-// eye contact with the speaker, nods, phones, yawns, coughs and applause.
+// eye contact with the speaker, nods, phones, yawns, coughs and applause. They can
+// also get up and walk somewhere: to the front to say hi, or out of the hall.
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import * as clips from './anims.js';
-import { SEATED, PHONE, CLAPS } from './clips.js';
+import { SEATED, STANDING, PHONE, CLAPS } from './clips.js';
 import { aimBone, rotateBoneWorld, localForward } from './bones.js';
 import { damp, pick } from '../util.js';
 
@@ -13,6 +14,10 @@ const _b = new THREE.Vector3();
 const _q = new THREE.Quaternion();
 const _dq = new THREE.Quaternion();
 const NOD_TIME = 1.1;
+const ARRIVED = 0.03; // metres
+
+// The shortest turn from angle `a` to angle `b`.
+const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
 // modes: watch (look at you) | chat (look at a neighbour) | distract (phone, look around)
 //        clap (clap in the seat) | stand (stand up and clap)
@@ -22,6 +27,7 @@ export class Person {
     this.gender = template.gender;
     this.root = SkeletonUtils.clone(template.root);
     this.root.scale.setScalar(0.01 * (0.96 + Math.random() * 0.07)); // FBX is in centimetres
+    this.baseYaw = template.baseYaw;
     this.root.rotation.y = seat.yaw - template.baseYaw;
     if (!shadows) {
       this.root.traverse((o) => {
@@ -48,6 +54,7 @@ export class Person {
 
     const bone = (name) => this.root.getObjectByName(name);
     this.bones = {
+      root: bone('Bip01'),
       head: bone('Bip01_Head'),
       neck: bone('Bip01_Neck'),
       eyeL: bone('Bip01_LEye') || bone('Bip01_L_Eye'),
@@ -63,6 +70,8 @@ export class Person {
 
     const forward = new THREE.Vector3(Math.sin(seat.yaw), 0, Math.cos(seat.yaw));
     this.sitDown(forward);
+    this.seatPos = this.root.position.clone();
+    this.seatBip = this.bones.root.getWorldPosition(new THREE.Vector3());
     // what "straight ahead" means for the neck, head and eyes in their own space
     this.forward = {
       neck: localForward(this.bones.neck, forward),
@@ -86,8 +95,24 @@ export class Person {
     this.standGoal = 0;
     this.neighbor = null;
     this.far = far; // far people animate at half rate
+    this.farSeat = far;
     this.skip = 0;
     this.acc = 0;
+
+    // on their feet (see standUp): where they stand, which way they face, where they're going
+    this.onFeet = false;
+    this.away = false; // walked out of the hall
+    this.pos = new THREE.Vector3();
+    this.floorY = seat.floorY;
+    this.heading = seat.yaw;
+    this.headingGoal = seat.yaw;
+    this.trip = null;
+    this.feetUpper = STANDING.idle;
+    this.settle = -1; // seconds until they sit back down
+    this.settleFrom = new THREE.Vector3();
+    this.oneShotT = 0;
+    this.glanceAt = null;
+    this.glanceT = 0;
   }
 
   clip(base) {
@@ -133,27 +158,51 @@ export class Person {
   }
 
   onFinished(e) {
-    if (e.action === this.upper && this.oneShot) {
-      this.oneShot = false;
-      this.applyMode();
-    }
+    if (e.action === this.upper && this.oneShot) this.endOneShot();
   }
 
-  // A single cough or yawn; returns false if they are busy.
+  endOneShot() {
+    this.oneShot = false;
+    this.oneShotT = 0;
+    if (this.onFeet) this.setUpper(this.clip(this.feetUpper));
+    else this.applyMode();
+  }
+
+  get busy() {
+    return this.onFeet || this.away;
+  }
+
+  // A single cough, yawn or fidget; returns false if they are busy.
   playOnce(kind) {
-    if (this.oneShot || this.mode === 'clap' || this.mode === 'stand') return false;
-    this.setUpper(this.clip(SEATED[kind]), 0.4, true);
+    if (this.oneShot || this.busy || this.mode === 'clap' || this.mode === 'stand') return false;
+    const clip = SEATED[kind];
+    this.setUpper(this.clip(Array.isArray(clip) ? pick(clip) : clip), 0.4, true);
     return true;
+  }
+
+  // Their phone goes off: they dig it out and fumble with it for `seconds`.
+  answerPhone(seconds) {
+    if (this.oneShot || this.busy) return false;
+    this.setUpper(this.clip(PHONE), 0.3, true);
+    this.oneShotT = seconds;
+    return true;
+  }
+
+  // Look at someone else for a few seconds: the phone that went off, the person leaving.
+  glance(person, seconds) {
+    if (person === this || this.busy) return;
+    this.glanceAt = person;
+    this.glanceT = seconds;
   }
 
   setMode(mode) {
     if (this.mode === mode) return;
     this.mode = mode;
-    this.applyMode();
+    if (!this.busy) this.applyMode();
   }
 
   applyMode() {
-    if (this.oneShot) return;
+    if (this.oneShot || this.busy) return;
     const clap = this.clip(pick(CLAPS));
     switch (this.mode) {
       case 'watch':
@@ -181,15 +230,164 @@ export class Person {
   }
 
   nod() {
-    if (this.nodT <= 0 && this.mode === 'watch' && !this.oneShot) this.nodT = NOD_TIME;
+    const listening = this.onFeet ? !this.trip : this.mode === 'watch';
+    if (this.nodT <= 0 && listening && !this.oneShot) this.nodT = NOD_TIME;
+  }
+
+  // ---- on their feet ----
+
+  standUp() {
+    if (this.onFeet) return;
+    this.oneShot = false;
+    this.oneShotT = 0;
+    this.onFeet = true;
+    this.far = false;
+    this.settle = -1;
+    this.bones.root.getWorldPosition(this.pos);
+    this.feetUpper = STANDING.idle;
+    this.setUpper(this.clip(STANDING.idle), 0.8);
+    this.setLower(this.clip(STANDING.idle), 0.8);
+    this.standGoal = 1;
+  }
+
+  // Walk through `points` ([x, floorY, z] each), then call `done`.
+  walkTo(points, done) {
+    this.standUp();
+    this.trip = {
+      points: points.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
+      from: new THREE.Vector3(this.pos.x, this.floorY, this.pos.z),
+      done,
+    };
+  }
+
+  // Turn to face a point while standing still.
+  face(target) {
+    this.headingGoal = Math.atan2(target.x - this.pos.x, target.z - this.pos.z);
+  }
+
+  // Standing and chatting: a wave, then talking with their hands (or just listening).
+  wave() {
+    if (!this.onFeet || this.trip) return;
+    this.setUpper(this.clip(STANDING.wave), 0.4, true);
+  }
+
+  chat(talking) {
+    this.feetUpper = talking ? STANDING.talk : STANDING.idle;
+    if (this.onFeet && !this.trip && !this.oneShot) this.setUpper(this.clip(this.feetUpper), 0.6);
+  }
+
+  // Back in front of their seat: turn to the stage and sit down.
+  sitBack() {
+    this.headingGoal = this.seat.yaw;
+    this.settle = 0.6;
+  }
+
+  // Out of the door: gone until the next talk.
+  leave() {
+    this.trip = null;
+    this.onFeet = false;
+    this.away = true;
+    this.root.visible = false;
+  }
+
+  // Straight back to sitting in their seat, as if they never moved.
+  reset() {
+    this.trip = null;
+    this.onFeet = false;
+    this.away = false;
+    this.root.visible = true;
+    this.settle = -1;
+    this.stand = this.standGoal = 0;
+    this.far = this.farSeat;
+    this.heading = this.headingGoal = this.seat.yaw;
+    this.floorY = this.seat.floorY;
+    this.root.position.copy(this.seatPos);
+    this.root.rotation.y = this.seat.yaw - this.baseYaw;
+    this.mixer.stopAllAction();
+    this.oneShot = false;
+    this.oneShotT = 0;
+    this.glanceT = 0;
+    this.upper = this.mixer.clipAction(clips.upperClip(this.baseName));
+    this.lower = this.mixer.clipAction(clips.lowerClip(this.baseName));
+    for (const action of [this.upper, this.lower]) {
+      action.reset().setLoop(THREE.LoopRepeat, Infinity).play();
+    }
+    this.upperName = this.lowerName = this.baseName;
+    this.applyMode();
+  }
+
+  // Move along the trip, turn, and pin the body to where they stand.
+  steer(step) {
+    if (this.trip && this.stand > 0.85) this.walk(step);
+    if (this.settle >= 0) this.sitDownAgain(step);
+    this.heading += turn(this.heading, this.headingGoal) * (1 - Math.exp(-5 * step));
+    this.root.rotation.y = this.heading - this.baseYaw;
+    this.root.updateMatrixWorld(true);
+    const bip = this.bones.root.getWorldPosition(_b);
+    this.root.position.x += this.pos.x - bip.x;
+    this.root.position.z += this.pos.z - bip.z;
+  }
+
+  walk(step) {
+    const trip = this.trip;
+    const walk = this.clip(STANDING.walk);
+    this.setUpper(walk, 0.35);
+    this.setLower(walk, 0.35);
+    const next = trip.points[0];
+    _a.set(next.x - this.pos.x, 0, next.z - this.pos.z);
+    const left = _a.length();
+    const moved = Math.min(left, clips.stride(walk) * this.root.scale.x * step);
+    if (left > 1e-4) {
+      this.pos.addScaledVector(_a.normalize(), moved);
+      this.headingGoal = Math.atan2(_a.x, _a.z);
+    }
+    // the floor climbs or drops with the steps along the way
+    const length = Math.hypot(next.x - trip.from.x, next.z - trip.from.z) || 1;
+    const k = Math.min(1, 1 - (left - moved) / length);
+    this.floorY = trip.from.y + (next.y - trip.from.y) * k;
+    if (left - moved > ARRIVED) return;
+    trip.from.copy(next);
+    trip.points.shift();
+    if (trip.points.length) return;
+    this.trip = null;
+    this.setUpper(this.clip(this.feetUpper), 0.4);
+    this.setLower(this.clip(STANDING.idle), 0.4);
+    trip.done?.();
+  }
+
+  sitDownAgain(step) {
+    if (this.settle > 0) {
+      this.settle = Math.max(0, this.settle - step);
+      if (this.settle > 0) return;
+      this.setUpper(this.clip(this.baseName), 0.9);
+      this.setLower(this.clip(this.baseName), 0.9);
+      this.standGoal = 0;
+      this.settleFrom.copy(this.pos);
+    }
+    // slide back over the seat as they sit
+    this.pos.lerpVectors(this.seatBip, this.settleFrom, this.stand);
+    if (this.stand > 0.02) return;
+    this.onFeet = false;
+    this.settle = -1;
+    this.far = this.farSeat;
+    this.heading = this.seat.yaw;
+    this.root.position.copy(this.seatPos);
+    this.root.rotation.y = this.seat.yaw - this.baseYaw;
+    this.applyMode();
   }
 
   update(dt, speakerHead) {
+    if (this.away) return;
     this.acc += dt;
     if (this.far && ++this.skip % 2) return;
     const step = this.acc;
     this.acc = 0;
     this.mixer.update(step);
+    if (this.oneShotT > 0) {
+      this.oneShotT -= step;
+      if (this.oneShotT <= 0 && this.oneShot) this.endOneShot();
+    }
+    if (this.onFeet) this.steer(step);
     this.keepFeetOnFloor(step);
     this.lookAround(step, speakerHead);
   }
@@ -203,7 +401,7 @@ export class Person {
         this.bones.footL.getWorldPosition(_a).y,
         this.bones.footR.getWorldPosition(_b).y,
       );
-      const lock = this.root.position.y + (this.seat.floorY + 0.09 - footY);
+      const lock = this.root.position.y + (this.floorY + 0.09 - footY);
       this.root.position.y = this.seatY + (lock - this.seatY) * this.stand;
     } else {
       this.root.position.y = this.seatY;
@@ -213,7 +411,17 @@ export class Person {
 
   lookAround(step, speakerHead) {
     let weight = 0;
-    if (this.mode === 'watch' && !this.oneShot) {
+    if (this.glanceT > 0) this.glanceT -= step;
+    if (this.onFeet) {
+      // walking: eyes on the way ahead; standing: on you
+      if (!this.trip && this.settle < 0 && !this.oneShot) {
+        this.goalTarget.copy(speakerHead);
+        weight = 1;
+      }
+    } else if (this.glanceT > 0 && !this.oneShot && this.mode !== 'clap' && this.mode !== 'stand') {
+      this.glanceAt.bones.head.getWorldPosition(this.goalTarget);
+      weight = 0.9;
+    } else if (this.mode === 'watch' && !this.oneShot) {
       this.goalTarget.copy(speakerHead);
       weight = 1;
     } else if (this.mode === 'chat' && this.neighbor) {

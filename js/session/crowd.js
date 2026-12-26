@@ -20,3 +20,8 @@ export function buildCrowd() {
   );
   setMurmur(session.phase === 'setup' ? chatterLevel() : 0);
 }
+
+// Everyone back in their seat: whoever walked out or came down to say hi last time.
+export function seatEveryone() {
+  for (const p of stage.people) if (p.busy) p.reset();
+}

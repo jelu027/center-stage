@@ -30,7 +30,8 @@ function risers(g) {
   const carpet = pbr('dirty_carpet', { color: 0x6e2a2a, env: 0.3 });
   for (let r = 1; r < ROWS; r++) {
     const h = r * ROW_RISE;
-    box(g, 22, h, ROW_DEPTH, carpet, 0, FLOOR_Y + h / 2, FIRST_ROW_Z - r * ROW_DEPTH, {
+    // wall to wall, so the side aisles and the exit doors sit on the same steps
+    box(g, 24, h, ROW_DEPTH, carpet, 0, FLOOR_Y + h / 2, FIRST_ROW_Z - r * ROW_DEPTH, {
       uvScale: 2,
       cast: false,
     });
@@ -59,6 +60,15 @@ function seatMeshes(g, slots) {
   }
 }
 
+// The floor height of the row of steps at depth z.
+export function floorAt(z) {
+  const row = Math.round((FIRST_ROW_Z - z) / ROW_DEPTH);
+  return FLOOR_Y + Math.min(ROWS - 1, Math.max(0, row)) * ROW_RISE;
+}
+// Depth of the walkway in front of a row's seats, and the side aisles beyond the seats.
+export const rowGap = (row) => FIRST_ROW_Z - row * ROW_DEPTH + 0.38;
+export const SIDE_AISLE_X = 8.6;
+
 // Returns seats for people, front and centre first, with some randomness so it looks natural.
 export function buildSeats(g) {
   const slots = seatSlots();
@@ -71,6 +81,7 @@ export function buildSeats(g) {
       z: s.z,
       yaw: 0, // facing the stage
       floorY: s.y,
+      row: s.row,
       score: s.row * 0.9 + Math.abs(s.x) * 0.35 + Math.random() * 5,
     }))
     .sort((a, b) => a.score - b.score);

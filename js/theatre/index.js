@@ -4,6 +4,7 @@ import { buildHall } from './hall.js';
 import { buildSeats } from './seats.js';
 import { buildLectern } from './lectern.js';
 import { buildLights } from './lights.js';
+import { buildDoors } from './doors.js';
 
 const EYE = new THREE.Vector3(0, 1.62, 1.1); // your head, behind the lectern
 
@@ -22,8 +23,10 @@ export const THEATRE = {
     const seats = buildSeats(g);
     const { setTopic, led } = buildLectern(g, new THREE.Vector3(0, 1.58, EYE.z));
     const setLive = buildLights(g);
+    const doors = buildDoors(g);
     return {
       seats,
+      doors,
       cam: { pos: EYE.clone(), look: new THREE.Vector3(0, 0.6, -14) },
       fog: new THREE.FogExp2(0x0d0a12, 0.026),
       setLive,
