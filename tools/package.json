@@ -1,0 +1,9 @@
+{
+  "name": "center-stage-tools",
+  "private": true,
+  "type": "module",
+  "description": "Asset baking for Center Stage",
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}
