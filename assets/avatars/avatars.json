@@ -1,0 +1,362 @@
+[
+ {
+  "name": "Female_Adult_01",
+  "gender": "f",
+  "fbx": "Female_Adult_01.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_02",
+  "gender": "f",
+  "fbx": "Female_Adult_02.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_03",
+  "gender": "f",
+  "fbx": "Female_Adult_03.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_04",
+  "gender": "f",
+  "fbx": "Female_Adult_04.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_05",
+  "gender": "f",
+  "fbx": "Female_Adult_05.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_06",
+  "gender": "f",
+  "fbx": "Female_Adult_06.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_07",
+  "gender": "f",
+  "fbx": "Female_Adult_07.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_08",
+  "gender": "f",
+  "fbx": "Female_Adult_08.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_09",
+  "gender": "f",
+  "fbx": "Female_Adult_09.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Female_Adult_10",
+  "gender": "f",
+  "fbx": "Female_Adult_10.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_01",
+  "gender": "m",
+  "fbx": "Male_Adult_01.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_02",
+  "gender": "m",
+  "fbx": "Male_Adult_02.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_03",
+  "gender": "m",
+  "fbx": "Male_Adult_03.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_04",
+  "gender": "m",
+  "fbx": "Male_Adult_04.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_05",
+  "gender": "m",
+  "fbx": "Male_Adult_05.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_06",
+  "gender": "m",
+  "fbx": "Male_Adult_06.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_07",
+  "gender": "m",
+  "fbx": "Male_Adult_07.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_08",
+  "gender": "m",
+  "fbx": "Male_Adult_08.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_09",
+  "gender": "m",
+  "fbx": "Male_Adult_09.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ },
+ {
+  "name": "Male_Adult_10",
+  "gender": "m",
+  "fbx": "Male_Adult_10.fbx",
+  "textures": {
+   "body": {
+    "map": "body_color.jpg",
+    "normal": "body_normal.jpg"
+   },
+   "head": {
+    "map": "head_color.jpg",
+    "normal": "head_normal.jpg"
+   },
+   "opacity": {
+    "map": "opacity.png"
+   }
+  }
+ }
+]
