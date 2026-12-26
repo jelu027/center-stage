@@ -16,8 +16,23 @@ export const SEATED = {
     'sit_chair_gestic_thoughtful',
     'sit_chair_idle_scratch_head',
   ],
+  // small shifts in the seat that anyone does now and then
+  fidget: [
+    'sit_chair_idle_touch_hair',
+    'sit_chair_idle_roll_head',
+    'sit_chair_idle_touch_face',
+    'sit_chair_idle_scratch_head',
+  ],
   yawn: 'sit_chair_idle_yawn',
   cough: 'sit_chair_idle_cough',
+};
+
+// On their feet: walking to the front to say hi, or walking out.
+export const STANDING = {
+  idle: 'idle_neutral_01',
+  walk: 'walk_neutral_01',
+  wave: 'wave_01',
+  talk: 'gestic_talk_neutral_01',
 };
 
 export const PHONE = 'cell_phone_textmessage';
@@ -29,11 +44,13 @@ export function allClipNames() {
   const names = [
     ...SEATED.base,
     ...SEATED.distract,
+    ...SEATED.fidget,
     SEATED.yawn,
     SEATED.cough,
     PHONE,
     ...CLAPS,
     ...OTHER,
+    ...Object.values(STANDING),
   ];
-  return ['f', 'm'].flatMap((g) => names.map((n) => `${g}_${n}`));
+  return ['f', 'm'].flatMap((g) => [...new Set(names)].map((n) => `${g}_${n}`));
 }

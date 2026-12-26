@@ -1,5 +1,6 @@
 // Turns the large Rocketbox animation FBX files into small binary clips.
 // Keeps bone rotations (as 16-bit numbers) and the hip/root positions, resampled to 20 fps.
+// Walks are baked on the spot, with their speed saved as `stride`.
 // Output: assets/anims/<clip>.bin and assets/anims/anims.json
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,11 +53,22 @@ for (const name of clips) {
       qData[o + 3] = Math.round((w / len) * 32767);
     }
   });
-  poss.forEach(({ track }, ti) => {
+  let stride = 0;
+  poss.forEach(({ node, track }, ti) => {
     const interp = track.createInterpolant();
+    const at = (f) => Array.from(interp.evaluate(Math.min(f / FPS, clip.duration)));
+    // a walk carries the body forward; take that out so it walks on the spot,
+    // and remember the speed so the page can move the person instead
+    const first = at(0);
+    const last = at(frames - 1);
+    const drift = node === 'Bip01' ? [last[0] - first[0], 0, last[2] - first[2]] : [0, 0, 0];
+    const distance = Math.hypot(drift[0], drift[2]);
+    if (distance > 20) stride = distance / clip.duration;
+    else drift.fill(0);
     for (let f = 0; f < frames; f++) {
-      const v = interp.evaluate(Math.min(f / FPS, clip.duration));
-      pData.set([v[0], v[1], v[2]], (ti * frames + f) * 3);
+      const v = at(f);
+      const k = f / (frames - 1);
+      pData.set([v[0] - drift[0] * k, v[1], v[2] - drift[2] * k], (ti * frames + f) * 3);
     }
   });
   const qBytes = Buffer.from(qData.buffer);
@@ -72,6 +84,7 @@ for (const name of clips) {
     q: quats.map((t) => t.node),
     p: poss.map((t) => t.node),
     pOffset: qBytes.length + pad.length,
+    ...(stride && { stride: Math.round(stride) }), // centimetres per second
   };
   const kb = ((qBytes.length + pData.byteLength) / 1024).toFixed(0);
   console.log(`  ${name}: ${frames} frames, ${quats.length} bones, ${kb} KB`);

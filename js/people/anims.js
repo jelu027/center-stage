@@ -60,3 +60,5 @@ export const clip = (name) => full[name];
 export const upperClip = (name) => upper[name];
 export const lowerClip = (name) => lower[name];
 export const has = (name) => !!full[name];
+// How fast a walk moves, in centimetres per second (see tools/bake_anims.mjs).
+export const stride = (name) => manifest?.[name]?.stride || 0;

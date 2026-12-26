@@ -41,12 +41,23 @@ ANIMS = [
     "sit_chair_idle_touch_face",
     "sit_chair_idle_cough",
     "sit_chair_gestic_thoughtful",
+    "sit_chair_idle_touch_hair",
+    "sit_chair_idle_roll_head",
     # reactions
     "claphands_01",
     "claphands_02",
     "cell_phone_textmessage",
     "cheer_03",
+    # on their feet: standing, walking, waving and chatting
+    "idle_neutral_01",
+    "walk_neutral_01",
+    "wave_01",
+    "gestic_talk_neutral_01",
 ]
+
+# Clips that move the body forward are only published with the motion kept in;
+# bake_anims.mjs turns them into walking on the spot.
+FOLDER = {"walk_neutral_01": "all_animations_max_motextr_xy"}
 
 PH_TEXTURES = ["velour_velvet", "rosewood_veneer1", "wood_floor", "dirty_carpet"]
 PH_HDRIS = ["theater_02"]
@@ -126,9 +137,8 @@ def fetch_avatar(name):
 
 def fetch_anim(clip):
     path = os.path.join(CACHE, "anims", clip + ".fbx")
-    fetch_to(
-        f"{RB_RAW}/Animations/all_animations_max_motextr_static/{clip}.max.fbx", path
-    )
+    folder = FOLDER.get(clip[2:], "all_animations_max_motextr_static")
+    fetch_to(f"{RB_RAW}/Animations/{folder}/{clip}.max.fbx", path)
     return clip
 
 
