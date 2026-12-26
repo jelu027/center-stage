@@ -1,48 +1,179 @@
-# Center Stage
+<div align="center">
 
-Practise public speaking from the stage of a realistic 3D theatre. You stand behind a lectern with a microphone and your notes, and look out at an audience of realistic people who sit, breathe, fidget, check their phones, look you in the eye, nod while you talk, and clap when you finish.
+# 🎭 Center Stage
 
-## Run it
+### Step onto a real stage and speak to a full house that isn't real. Yet.
 
-The site needs a local server, because browsers only allow the microphone and JavaScript modules on `http://localhost`.
+A 3D public-speaking simulator for people who get nervous in front of a crowd.<br>
+Stand behind the lectern, look out at a hundred faces, and practise until it stops being scary.
 
-```
-python -m http.server 8000
-```
+<br>
 
-Open http://localhost:8000 in Chrome or Edge, with headphones on.
+[![Try it live](https://img.shields.io/badge/▶_Try_it_live-jelu027.github.io/center--stage-F2B544?style=for-the-badge&labelColor=1a1520)](https://jelu027.github.io/center-stage/)
 
-### Assets
+![three.js](https://img.shields.io/badge/three.js-r160-black?style=flat-square&logo=three.js)
+![No build step](https://img.shields.io/badge/build-none_needed-7BD8A6?style=flat-square)
+![Runs in the browser](https://img.shields.io/badge/runs_in-Chrome_%7C_Edge-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
+![Private](https://img.shields.io/badge/recordings-never_saved-FF5A66?style=flat-square)
 
-The people, materials and lighting live in `assets/` (about 40 MB). To download and prepare them again from the original sources:
+<br>
 
-```
-pip install pillow
-python tools/fetch_assets.py
-cd tools
-npm install
-node bake_anims.mjs
-```
+<img src="docs/full-house.jpg" alt="The view from the lectern: a dark theatre with a hundred people looking at you, your notes under the stage light" width="100%">
 
-`fetch_assets.py` downloads 20 people and their animations from Microsoft Rocketbox, plus materials and lighting from Poly Haven, and shrinks the textures. `bake_anims.mjs` turns the large animation files into compact clips. You can delete `tools/.cache` afterwards.
+<sub>A full house of 100. Every one of them is looking at you.</sub>
+
+</div>
+
+---
+
+## Why
+
+Fear of public speaking is one of the most common fears there is, and the usual advice ("just practise") skips the hard part: practising in front of people is the thing you're scared of.
+
+Center Stage gives you the room without the risk. You get the dark hall, the stage light, the silence when everyone turns to look at you, and the applause at the end. Start with an empty hall and work your way up to a full house, one rung at a time.
+
+## What it feels like
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**👀 They look at you.**
+Real-looking people sit in velvet seats, breathe, shift around, and make eye contact with you. Their eyes follow you as you look around the hall.
+
+**🎙️ You hear yourself in the hall.**
+Your voice comes back through the theatre's PA, with the mic's tone, a slight delay from the speakers, and a long hall echo.
+
+**📱 They react to you.**
+They nod while you talk. Go quiet for too long and some drift to their phones, look around, cough or yawn.
+
+**👏 They clap when you finish.**
+After a longer talk, some of them stand up.
+
+</td>
+<td width="50%" valign="top">
+
+<img src="docs/first-rung.jpg" alt="A smaller audience of 20 scattered through the front rows" width="100%">
+<sub>Rung 2: twenty people, front rows.</sub>
+
+</td>
+</tr>
+</table>
 
 ## How a session works
 
-1. Pick an audience size (your fear ladder: an empty hall, then 20, 50 and 100 people), a crowd mood, a topic and a time.
-2. Before you start, people chat with their neighbours and look at their phones.
-3. When you walk on, the house lights go down and everyone turns to look at you.
-4. While you talk, they keep eye contact and nod. You hear your own voice through the theatre's PA and hall echo. In the Realistic and Tough moods, people drift to their phones or look around if you go quiet for more than 5 seconds, and some cough or yawn.
-5. When you finish, they clap, and after a longer talk some stand up.
-6. The report shows your time, longest pause, speaking pace, filler words (with the transcript), and how nervous you felt before and after. A rung counts as cleared after two talks at 3/10 or calmer.
+<img src="docs/setup.jpg" alt="The setup panel over the theatre, with audience size, crowd mood, topic and timer" width="100%">
 
-Add `#view-4` to the address (or `#view-2`, `#view-3`) to jump straight into the theatre with that audience watching you.
+1. **Choose your rung.** An empty hall, then 20, 50 or 100 people. This is your fear ladder.
+2. **Choose the crowd's mood.**
+   | Mood | What they do |
+   |---|---|
+   | 😊 Friendly | Smile, nod and stay with you, even when you pause |
+   | 😐 Realistic | Most listen; a few check their phones if you go quiet |
+   | 😴 Tough | Tired and distracted; you have to win them back |
+3. **Pick a topic** (or roll the dice 🎲) and a time from 1 to 5 minutes. Your notes appear on the lectern.
+4. **Rate how nervous you are**, then **walk on stage**. The house lights go down, the chatter stops, and everyone turns to look at you.
+5. **Talk.** Live stats show your pace, filler words and how much of the crowd is with you. You can hide them if they make you more nervous.
+6. **Take your bow.** You get applause, then a report.
+
+### The report
+
+| | |
+|---|---|
+| ⏱️ **Time on stage** | against your target |
+| 🗣️ **Voice on** | how much of the time you were actually speaking |
+| ⏸️ **Longest pause** | and whether it was too long |
+| 🏃 **Pace** | words per minute (110–165 is the sweet spot) |
+| 🤔 **Filler words** | "um", "uh", "like", "basically"… counted, and highlighted in your transcript |
+| 💛 **Nervous before vs after** | the number that shows you're improving |
+
+A rung counts as **cleared** after two talks where you finish at 3/10 nervous or calmer. Then it's time for a bigger crowd.
+
+## Try it
+
+**Online:** open **[jelu027.github.io/center-stage](https://jelu027.github.io/center-stage/)** in Chrome or Edge, put on headphones, and allow the microphone when asked.
+
+> [!TIP]
+> Use **headphones**. With laptop speakers, the mic hears its own echo and squeals. If that happens, the site turns the effect off by itself.
+
+> [!NOTE]
+> The theatre loads about 35 MB of people, materials and lighting the first time. The full house of 100 is the heaviest rung; on a laptop without a graphics card, start with 20 or 50.
+
+**On your own computer:**
+
+```bash
+git clone https://github.com/jelu027/center-stage.git
+cd center-stage
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Browsers only allow the microphone on `localhost` or `https`, so opening `index.html` by double-clicking won't work.
+
+Add `#view-4` to the address (or `#view-2`, `#view-3`) to jump straight onto the stage with that crowd watching you.
+
+## Under the hood
+
+No framework and no build step: plain HTML, CSS and JavaScript modules.
+
+| Part | How |
+|---|---|
+| 3D | [three.js](https://threejs.org) with physically based materials, tone mapping and photographed lighting from a real theatre |
+| People | 20 rigged [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, each cloned with its own skeleton |
+| Movement | Seated idle, look-around, yawn, cough, phone and clapping clips, with reactions layered on the upper body over a seated lower body |
+| Eye contact | Neck, head and eye bones aimed at you every frame, on top of the animation |
+| Sound | Web Audio: crowd murmur, coughs, applause and a convolution reverb for the hall; your mic runs through EQ, compression and delay to sound like a PA |
+| Speech | The browser's Web Speech API for words, pace and filler words |
+| Progress | Your session scores, saved in your browser only |
+
+```
+center-stage/
+├── index.html          the page
+├── style.css           the theatre UI
+├── js/
+│   ├── main.js         session flow, crowd director, report, fear ladder
+│   ├── venues.js       the theatre: seats, stage, lectern, mic, lights
+│   ├── people.js       avatars, eye contact, nods, phones, applause
+│   ├── anims.js        loads the baked animation clips
+│   ├── audio.js        room sound, mic, PA voice effect, speech-to-text
+│   └── world.js        renderer and material helpers
+├── assets/             people, animations, materials, lighting
+└── tools/              scripts that download and prepare the assets
+```
+
+<details>
+<summary><b>Rebuilding the assets from the original sources</b></summary>
+
+<br>
+
+Everything in `assets/` is already in the repo. To download and prepare it again:
+
+```bash
+pip install pillow
+python tools/fetch_assets.py   # people, animations, materials, lighting; shrinks textures
+cd tools
+npm install
+node bake_anims.mjs            # about 100 MB of animation FBX → about 6 MB of compact clips
+```
+
+You can delete `tools/.cache` afterwards.
+
+</details>
 
 ## Privacy
 
-The microphone only listens while you're live, and nothing is recorded. Word and filler counting uses the browser's built-in speech recognition, which in Chrome and Edge sends the audio to the browser maker for transcription. Untick "Count words and filler words" to keep everything on your device. Session scores are saved in this browser only.
+- The microphone only listens while you're on stage. **Nothing is recorded.**
+- Word and filler counting uses your browser's built-in speech recognition. In Chrome and Edge that sends the audio to the browser maker to transcribe. Untick **"Count words and filler words"** to keep everything on your device.
+- Your scores stay in your browser. There are no accounts and no servers.
 
 ## Credits
 
-- People and animations: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT licence (see `assets/CREDITS.md`)
-- Materials and lighting: [Poly Haven](https://polyhaven.com), CC0
-- 3D engine: [three.js](https://threejs.org)
+- **People and animations:** [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT licence ([details](assets/CREDITS.md))
+- **Materials and lighting:** [Poly Haven](https://polyhaven.com), CC0
+- **3D engine:** [three.js](https://threejs.org)
+
+<div align="center">
+<br>
+
+**Break a leg.** 🎤
+
+</div>
