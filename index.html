@@ -1,127 +1,227 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Center Stage</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
-</script>
-</head>
-<body>
-<canvas id="scene" aria-label="Your view from the theatre stage, looking out at the audience"></canvas>
-<div class="vignette" aria-hidden="true"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Center Stage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      aria-label="Your view from the theatre stage, looking out at the audience"
+    ></canvas>
+    <div class="vignette" aria-hidden="true"></div>
 
-<div id="loading" class="loading">
-  <div class="marquee">Center Stage</div>
-  <p id="loadMsg">Filling the seats…</p>
-  <div class="loadbar"><i id="loadBar"></i></div>
-  <p class="phones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>Put on headphones for the full experience</p>
-</div>
-
-<!-- Setup -->
-<section id="setup" class="panel setup" hidden>
-  <div class="marquee">Center Stage</div>
-  <p class="lede">Step onto a real stage and speak to a full house that isn't real. Yet.</p>
-
-  <div class="field">
-    <div class="label">Audience <span class="hint">· your fear ladder</span></div>
-    <div class="rungs" id="rungs"></div>
-  </div>
-
-  <div class="field">
-    <div class="label">Crowd mood</div>
-    <div class="seg" id="moods">
-      <button type="button" data-mood="friendly" class="on">Friendly</button>
-      <button type="button" data-mood="realistic">Realistic</button>
-      <button type="button" data-mood="tough">Tough</button>
+    <div id="loading" class="loading">
+      <div class="marquee">Center Stage</div>
+      <p id="loadMsg">Filling the seats…</p>
+      <div class="loadbar"><i id="loadBar"></i></div>
+      <p class="phones">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 14v-2a8 8 0 0 1 16 0v2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor" />
+          <rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor" /></svg
+        >Put on headphones for the full experience
+      </p>
     </div>
-    <p class="hint" id="moodHint">They smile, nod and stay with you, even when you pause.</p>
-  </div>
 
-  <div class="field">
-    <label class="label" for="topic">Your topic</label>
-    <div class="topic-row">
-      <textarea id="topic" rows="2">Why breakfast is the most underrated meal of the day</textarea>
-      <button type="button" class="dice" id="dice" aria-label="Random topic" title="Random topic">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
-      </button>
-    </div>
-  </div>
+    <!-- Setup -->
+    <section id="setup" class="panel setup" hidden>
+      <div class="marquee">Center Stage</div>
+      <p class="lede">Step onto a real stage and speak to a full house that isn't real. Yet.</p>
 
-  <div class="field two">
-    <div>
-      <div class="label">Time</div>
-      <div class="seg" id="times">
-        <button type="button" data-sec="60">1m</button>
-        <button type="button" data-sec="120" class="on">2m</button>
-        <button type="button" data-sec="180">3m</button>
-        <button type="button" data-sec="300">5m</button>
+      <div class="field">
+        <div class="label">Audience <span class="hint">· your fear ladder</span></div>
+        <div class="rungs" id="rungs"></div>
       </div>
+
+      <div class="field">
+        <div class="label">Crowd mood</div>
+        <div class="seg" id="moods">
+          <button type="button" data-mood="friendly" class="on">Friendly</button>
+          <button type="button" data-mood="realistic">Realistic</button>
+          <button type="button" data-mood="tough">Tough</button>
+        </div>
+        <p class="hint" id="moodHint">They smile, nod and stay with you, even when you pause.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="topic">Your topic</label>
+        <div class="topic-row">
+          <textarea id="topic" rows="2">
+Why breakfast is the most underrated meal of the day</textarea
+          >
+          <button
+            type="button"
+            class="dice"
+            id="dice"
+            aria-label="Random topic"
+            title="Random topic"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor" />
+              <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field two">
+        <div>
+          <div class="label">Time</div>
+          <div class="seg" id="times">
+            <button type="button" data-sec="60">1m</button>
+            <button type="button" data-sec="120" class="on">2m</button>
+            <button type="button" data-sec="180">3m</button>
+            <button type="button" data-sec="300">5m</button>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="before"
+            >Nervous now? <output id="beforeVal">6</output>/10</label
+          >
+          <input type="range" id="before" min="0" max="10" value="6" />
+        </div>
+      </div>
+
+      <label class="check"
+        ><input type="checkbox" id="hearVoice" checked /><span
+          >Hear your voice in the room
+          <span class="hint"
+            >(through the theatre PA and hall echo; use headphones or it will feed back)</span
+          ></span
+        ></label
+      >
+      <label class="check"
+        ><input type="checkbox" id="useSR" checked /><span
+          >Count words and filler words
+          <span class="hint"
+            >(uses your browser's speech recognition; Chrome sends that audio to Google to
+            transcribe)</span
+          ></span
+        ></label
+      >
+
+      <div class="headphones" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 14v-2a8 8 0 0 1 16 0v2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor" />
+          <rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor" />
+        </svg>
+        <div>
+          <b>Wear headphones</b
+          ><span
+            >You'll hear your voice through the theatre PA. On laptop speakers the mic picks up its
+            own echo and squeals.</span
+          >
+        </div>
+      </div>
+      <button type="button" class="primary" id="go">Walk on stage</button>
+      <p class="hint small">
+        Your microphone only listens while you're live. Nothing is recorded or saved except your
+        scores, on this device.
+      </p>
+    </section>
+
+    <!-- Countdown -->
+    <div id="countdown" class="countdown" hidden>
+      <span id="cdText">The house lights go down…</span>
     </div>
-    <div>
-      <label class="label" for="before">Nervous now? <output id="beforeVal">6</output>/10</label>
-      <input type="range" id="before" min="0" max="10" value="6">
+
+    <!-- Live HUD -->
+    <div id="hud" class="hud" hidden>
+      <div class="hud-top">
+        <span class="live"><i></i>LIVE</span>
+        <span class="clock"><b id="clock">0:00</b> / <span id="target">2:00</span></span>
+      </div>
+      <div class="chips" id="chips">
+        <div class="chip">
+          <span>Voice</span>
+          <div class="meter"><i id="meter"></i></div>
+        </div>
+        <div class="chip"><span>Pace</span><b id="pace">–</b><small id="paceLabel">wpm</small></div>
+        <div class="chip">
+          <span>Filler words</span><b id="fillers">0</b><small id="fillerTop">&nbsp;</small>
+        </div>
+        <div class="chip"><span>Crowd</span><b id="crowd">–</b><small>watching</small></div>
+      </div>
+      <div class="hud-bottom">
+        <div class="cue">
+          <span>Topic</span>
+          <p id="cueTopic"></p>
+        </div>
+        <div class="hud-actions">
+          <button type="button" class="ghost" id="toggleStats">Hide stats</button>
+          <button type="button" class="primary small" id="finish">Finish talk</button>
+        </div>
+      </div>
+      <p class="look-hint">Move your mouse to look around the hall</p>
     </div>
-  </div>
 
-  <label class="check"><input type="checkbox" id="hearVoice" checked><span>Hear your voice in the room <span class="hint">(through the theatre PA and hall echo; use headphones or it will feed back)</span></span></label>
-  <label class="check"><input type="checkbox" id="useSR" checked><span>Count words and filler words <span class="hint">(uses your browser's speech recognition; Chrome sends that audio to Google to transcribe)</span></span></label>
+    <!-- Report -->
+    <section id="report" class="panel report" hidden>
+      <div class="eyebrow">Curtain call</div>
+      <h2 id="repTitle">You did it.</h2>
+      <p class="lede" id="repLine"></p>
+      <div class="stats" id="repStats"></div>
+      <div class="field">
+        <label class="label" for="after"
+          >How nervous do you feel now? <output id="afterVal">4</output>/10
+          <span class="hint" id="beforeEcho"></span
+        ></label>
+        <input type="range" id="after" min="0" max="10" value="4" />
+      </div>
+      <div class="ladder" id="ladder"></div>
+      <details class="transcript" id="transcriptBox">
+        <summary>What you said</summary>
+        <p id="transcript"></p>
+      </details>
+      <div class="actions">
+        <button type="button" class="ghost" id="changeSetup">Change setup</button>
+        <button type="button" class="primary small" id="again">Save &amp; go again</button>
+      </div>
+    </section>
 
-  <div class="headphones" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg><div><b>Wear headphones</b><span>You'll hear your voice through the theatre PA. On laptop speakers the mic picks up its own echo and squeals.</span></div></div>
-  <button type="button" class="primary" id="go">Walk on stage</button>
-  <p class="hint small">Your microphone only listens while you're live. Nothing is recorded or saved except your scores, on this device.</p>
-</section>
+    <div id="toast" class="toast" hidden></div>
 
-<!-- Countdown -->
-<div id="countdown" class="countdown" hidden><span id="cdText">The house lights go down…</span></div>
-
-<!-- Live HUD -->
-<div id="hud" class="hud" hidden>
-  <div class="hud-top">
-    <span class="live"><i></i>LIVE</span>
-    <span class="clock"><b id="clock">0:00</b> / <span id="target">2:00</span></span>
-  </div>
-  <div class="chips" id="chips">
-    <div class="chip"><span>Voice</span><div class="meter"><i id="meter"></i></div></div>
-    <div class="chip"><span>Pace</span><b id="pace">–</b><small id="paceLbl">wpm</small></div>
-    <div class="chip"><span>Filler words</span><b id="fillers">0</b><small id="fillerTop">&nbsp;</small></div>
-    <div class="chip"><span>Crowd</span><b id="crowd">–</b><small>watching</small></div>
-  </div>
-  <div class="hud-bottom">
-    <div class="cue"><span>Topic</span><p id="cueTopic"></p></div>
-    <div class="hud-actions">
-      <button type="button" class="ghost" id="toggleStats">Hide stats</button>
-      <button type="button" class="primary small" id="finish">Finish talk</button>
-    </div>
-  </div>
-  <p class="look-hint">Move your mouse to look around the hall</p>
-</div>
-
-<!-- Report -->
-<section id="report" class="panel report" hidden>
-  <div class="eyebrow">Curtain call</div>
-  <h2 id="repTitle">You did it.</h2>
-  <p class="lede" id="repLine"></p>
-  <div class="stats" id="repStats"></div>
-  <div class="field">
-    <label class="label" for="after">How nervous do you feel now? <output id="afterVal">4</output>/10 <span class="hint" id="beforeEcho"></span></label>
-    <input type="range" id="after" min="0" max="10" value="4">
-  </div>
-  <div class="ladder" id="ladder"></div>
-  <details class="transcript" id="transcriptBox"><summary>What you said</summary><p id="transcript"></p></details>
-  <div class="actions">
-    <button type="button" class="ghost" id="changeSetup">Change setup</button>
-    <button type="button" class="primary small" id="again">Save &amp; go again</button>
-  </div>
-</section>
-
-<div id="toast" class="toast" hidden></div>
-
-<script type="module" src="js/main.js"></script>
-</body>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>
