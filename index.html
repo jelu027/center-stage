@@ -4,11 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Center Stage</title>
+    <meta
+      name="description"
+      content="Practise public speaking from the stage of a realistic 3D theatre."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
     <script type="importmap">
@@ -27,138 +31,129 @@
     ></canvas>
     <div class="vignette" aria-hidden="true"></div>
 
+    <!-- Loading -->
     <div id="loading" class="loading">
-      <div class="marquee">Center Stage</div>
-      <p id="loadMsg">Filling the seats…</p>
+      <p class="wordmark">Center <em>Stage</em></p>
       <div class="loadbar"><i id="loadBar"></i></div>
-      <p class="phones">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 14v-2a8 8 0 0 1 16 0v2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor" />
-          <rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor" /></svg
-        >Put on headphones for the full experience
+      <p id="loadMsg" class="load-msg">Filling the seats…</p>
+      <p class="load-tip">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+          <rect x="3" y="14" width="4.5" height="7" rx="1.5" />
+          <rect x="16.5" y="14" width="4.5" height="7" rx="1.5" />
+        </svg>
+        Best with headphones
       </p>
     </div>
 
-    <!-- Setup -->
-    <section id="setup" class="panel setup" hidden>
-      <div class="marquee">Center Stage</div>
-      <p class="lede">Step onto a real stage and speak to a full house that isn't real. Yet.</p>
+    <!-- Setup: the wordmark and the stage manager's console along the bottom -->
+    <div id="setup" class="setup away" hidden>
+      <header class="brand">
+        <p class="wordmark">Center <em>Stage</em></p>
+        <p class="tagline">Speak to a full house. It isn't real. Yet.</p>
+      </header>
 
-      <div class="field">
-        <div class="label">Audience <span class="hint">· your fear ladder</span></div>
-        <div class="rungs" id="rungs"></div>
-      </div>
-
-      <div class="field">
-        <div class="label">Crowd mood</div>
-        <div class="seg" id="moods">
-          <button type="button" data-mood="friendly" class="on">Friendly</button>
-          <button type="button" data-mood="realistic">Realistic</button>
-          <button type="button" data-mood="tough">Tough</button>
+      <section class="console panel" aria-label="Set up your talk">
+        <div class="group group-audience">
+          <span class="cap">Audience</span>
+          <div class="rungs" id="rungs"></div>
         </div>
-        <p class="hint" id="moodHint">They smile, nod and stay with you, even when you pause.</p>
-      </div>
 
-      <div class="field">
-        <label class="label" for="topic">Your topic</label>
-        <div class="topic-row">
-          <textarea id="topic" rows="2">
-Why breakfast is the most underrated meal of the day</textarea
-          >
-          <button
-            type="button"
-            class="dice"
-            id="dice"
-            aria-label="Random topic"
-            title="Random topic"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect
-                x="3"
-                y="3"
-                width="18"
-                height="18"
-                rx="4"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor" />
-              <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" />
-              <circle cx="12" cy="12" r="1.6" fill="currentColor" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="field two">
-        <div>
-          <div class="label">Time</div>
-          <div class="seg" id="times">
-            <button type="button" data-sec="60">1m</button>
-            <button type="button" data-sec="120" class="on">2m</button>
-            <button type="button" data-sec="180">3m</button>
-            <button type="button" data-sec="300">5m</button>
+        <div class="group">
+          <span class="cap">Crowd</span>
+          <div class="seg" id="moods">
+            <button type="button" data-mood="friendly" class="on">Friendly</button>
+            <button type="button" data-mood="realistic">Realistic</button>
+            <button type="button" data-mood="tough">Tough</button>
           </div>
         </div>
-        <div>
-          <label class="label" for="before"
-            >Nervous now? <output id="beforeVal">6</output>/10</label
-          >
-          <input type="range" id="before" min="0" max="10" value="6" />
+
+        <div class="group">
+          <span class="cap">Minutes</span>
+          <div class="seg seg-num" id="times">
+            <button type="button" data-sec="60">1</button>
+            <button type="button" data-sec="120" class="on">2</button>
+            <button type="button" data-sec="180">3</button>
+            <button type="button" data-sec="300">5</button>
+          </div>
+        </div>
+
+        <div class="group group-topic">
+          <label class="cap" for="topic">Topic</label>
+          <div class="topic">
+            <input
+              id="topic"
+              type="text"
+              value="Why breakfast is the most underrated meal of the day"
+              autocomplete="off"
+            />
+            <button type="button" class="icon-btn" id="dice" aria-label="Random topic">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7h3.5c2.5 0 4 1.5 5.5 5s3 5 5.5 5H21" />
+                <path d="M3 17h3.5c1.3 0 2.3-.4 3.2-1.2M14.3 8.2c.9-.8 1.9-1.2 3.2-1.2H21" />
+                <path d="M18 4l3 3-3 3M18 14l3 3-3 3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="walk" id="go">
+          Walk on
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </section>
+    </div>
+
+    <!-- Before you go on -->
+    <section id="prep" class="sheet panel away" hidden aria-labelledby="prepTitle">
+      <p class="kicker">Before you go on</p>
+      <h2 id="prepTitle" class="sheet-title">How nervous are you right now?</h2>
+
+      <div class="rating">
+        <output id="beforeVal" class="rating-value">6</output>
+        <div class="rating-input">
+          <input type="range" id="before" min="0" max="10" value="6" aria-labelledby="prepTitle" />
+          <div class="scale"><span>Calm</span><span>Terrified</span></div>
         </div>
       </div>
 
-      <label class="check"
-        ><input type="checkbox" id="hearVoice" checked /><span
-          >Hear your voice in the room
-          <span class="hint"
-            >(through the theatre PA and hall echo; use headphones or it will feed back)</span
-          ></span
-        ></label
-      >
-      <label class="check"
-        ><input type="checkbox" id="useSR" checked /><span
-          >Count words and filler words
-          <span class="hint"
-            >(uses your browser's speech recognition; Chrome sends that audio to Google to
-            transcribe)</span
-          ></span
-        ></label
-      >
-
-      <div class="headphones" role="note">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 14v-2a8 8 0 0 1 16 0v2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor" />
-          <rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor" />
+      <div class="note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+          <rect x="3" y="14" width="4.5" height="7" rx="1.5" />
+          <rect x="16.5" y="14" width="4.5" height="7" rx="1.5" />
         </svg>
-        <div>
-          <b>Wear headphones</b
-          ><span
-            >You'll hear your voice through the theatre PA. On laptop speakers the mic picks up its
-            own echo and squeals.</span
-          >
-        </div>
+        <p>
+          <b>Put your headphones on.</b> You'll hear yourself through the theatre's PA. On speakers,
+          the microphone picks that up and squeals.
+        </p>
       </div>
-      <button type="button" class="primary" id="go">Walk on stage</button>
-      <p class="hint small">
-        Your microphone only listens while you're live. Nothing is recorded or saved except your
-        scores, on this device.
-      </p>
+
+      <div class="switches">
+        <label class="switch">
+          <input type="checkbox" id="hearVoice" checked />
+          <span class="track" aria-hidden="true"></span>
+          <span>Hear yourself in the hall</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="useSR" checked />
+          <span class="track" aria-hidden="true"></span>
+          <span
+            >Count words and filler words
+            <small>Uses your browser's speech recognition; Chrome sends the audio to Google.</small>
+          </span>
+        </label>
+      </div>
+
+      <p class="tonight"><span id="tonight"></span> <span id="moodHint"></span></p>
+
+      <div class="actions">
+        <button type="button" class="ghost" id="prepBack">Back</button>
+        <button type="button" class="primary" id="goStage">Go on stage</button>
+      </div>
+      <p class="fine">Your microphone only listens while you're on stage. Nothing is recorded.</p>
     </section>
 
     <!-- Countdown -->
@@ -166,11 +161,13 @@ Why breakfast is the most underrated meal of the day</textarea
       <span id="cdText">The house lights go down…</span>
     </div>
 
-    <!-- Live HUD -->
+    <!-- Live -->
     <div id="hud" class="hud" hidden>
       <div class="hud-top">
-        <span class="live"><i></i>LIVE</span>
-        <span class="clock"><b id="clock">0:00</b> / <span id="target">2:00</span></span>
+        <span class="live"><i></i>Live</span>
+        <span class="clock"
+          ><b id="clock">0:00</b><span>/ </span><span id="target">2:00</span></span
+        >
       </div>
       <div class="chips" id="chips">
         <div class="chip">
@@ -179,36 +176,41 @@ Why breakfast is the most underrated meal of the day</textarea
         </div>
         <div class="chip"><span>Pace</span><b id="pace">–</b><small id="paceLabel">wpm</small></div>
         <div class="chip">
-          <span>Filler words</span><b id="fillers">0</b><small id="fillerTop">&nbsp;</small>
+          <span>Fillers</span><b id="fillers">0</b><small id="fillerTop">&nbsp;</small>
         </div>
-        <div class="chip"><span>Crowd</span><b id="crowd">–</b><small>watching</small></div>
+        <div class="chip"><span>Watching</span><b id="crowd">–</b><small>of the crowd</small></div>
       </div>
       <div class="hud-bottom">
         <div class="cue">
-          <span>Topic</span>
+          <span>Your topic</span>
           <p id="cueTopic"></p>
         </div>
         <div class="hud-actions">
           <button type="button" class="ghost" id="toggleStats">Hide stats</button>
-          <button type="button" class="primary small" id="finish">Finish talk</button>
+          <button type="button" class="primary" id="finish">Finish</button>
         </div>
       </div>
       <p class="look-hint">Move your mouse to look around the hall</p>
     </div>
 
     <!-- Report -->
-    <section id="report" class="panel report" hidden>
-      <div class="eyebrow">Curtain call</div>
-      <h2 id="repTitle">You did it.</h2>
-      <p class="lede" id="repLine"></p>
+    <section id="report" class="sheet sheet-wide panel away" hidden aria-labelledby="repTitle">
+      <p class="kicker">Curtain call</p>
+      <h2 id="repTitle" class="sheet-title">You did it.</h2>
+      <p class="sheet-lede" id="repLine"></p>
       <div class="stats" id="repStats"></div>
-      <div class="field">
-        <label class="label" for="after"
-          >How nervous do you feel now? <output id="afterVal">4</output>/10
-          <span class="hint" id="beforeEcho"></span
-        ></label>
-        <input type="range" id="after" min="0" max="10" value="4" />
+
+      <div class="rating rating-after">
+        <output id="afterVal" class="rating-value">4</output>
+        <div class="rating-input">
+          <label for="after" class="rating-label"
+            >How nervous do you feel now? <span id="beforeEcho"></span
+          ></label>
+          <input type="range" id="after" min="0" max="10" value="4" />
+          <div class="scale"><span>Calm</span><span>Terrified</span></div>
+        </div>
       </div>
+
       <div class="ladder" id="ladder"></div>
       <details class="transcript" id="transcriptBox">
         <summary>What you said</summary>
@@ -216,11 +218,11 @@ Why breakfast is the most underrated meal of the day</textarea
       </details>
       <div class="actions">
         <button type="button" class="ghost" id="changeSetup">Change setup</button>
-        <button type="button" class="primary small" id="again">Save &amp; go again</button>
+        <button type="button" class="primary" id="again">Save &amp; go again</button>
       </div>
     </section>
 
-    <div id="toast" class="toast" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
 
     <script type="module" src="js/main.js"></script>
   </body>
