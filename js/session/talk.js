@@ -38,7 +38,7 @@ async function countdown() {
 export async function walkOn() {
   const ctx = audio();
   if (ctx.state === 'suspended') await ctx.resume();
-  $('go').disabled = true;
+  $('goStage').disabled = true;
   try {
     await startMic();
   } catch {
@@ -46,7 +46,8 @@ export async function walkOn() {
       'No microphone access, so the audience reacts to time only. Allow the mic to get voice reactions.',
     );
   }
-  $('go').disabled = false;
+  $('goStage').disabled = false;
+  hide($('prep'));
   hide($('setup'));
   session.phase = 'countdown';
   $('cueTopic').textContent = $('topic').value || 'Your topic';

@@ -1,5 +1,7 @@
 // Developer helpers controlled by the address bar.
 //   #view-4   open the theatre with rung 4 (100 people) watching you, skipping the setup panel
+//   #prep     open the "Before you go on" sheet straight away
+//   #hud      show the live stats, #report shows a sample report (design previews)
 //   #debug    show console messages on screen
 
 // The rung (0–3) asked for by #view-N, or null.

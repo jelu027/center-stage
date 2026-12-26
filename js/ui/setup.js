@@ -1,23 +1,41 @@
-// The setup panel: audience size, crowd mood, topic, time and nervousness.
+// The setup console (audience, crowd, minutes, topic) and the "Before you go on" sheet.
 import { TOPICS, MOODS } from '../config.js';
 import { THEATRE } from '../theatre/index.js';
 import { session, stage } from '../state.js';
 import { isCleared, loadSessions, rungLabel } from '../session/progress.js';
 import { buildCrowd } from '../session/crowd.js';
-import { $, setSegment } from './dom.js';
+import { $, setSegment, show, hide } from './dom.js';
 import { pick } from '../util.js';
 
 export const topic = () => $('topic').value || 'Your topic';
 
+const capitalise = (s) => s[0].toUpperCase() + s.slice(1);
+
 export function renderRungs() {
   const list = loadSessions();
   $('rungs').innerHTML = THEATRE.sizes
-    .map((_, i) => {
-      const on = i === session.rung ? 'on' : '';
-      const done = isCleared(i, list) ? '<span class="done">Cleared</span>' : '';
-      return `<button type="button" class="rung ${on}" data-rung="${i}"><b>${i + 1}</b><span>${rungLabel(i)}</span>${done}</button>`;
+    .map((size, i) => {
+      const on = i === session.rung ? ' on' : '';
+      const done = isCleared(i, list) ? '<i class="done" title="Cleared"></i>' : '';
+      const caption = size === 0 ? 'empty' : 'people';
+      return `<button type="button" class="rung${on}" data-rung="${i}" aria-label="${rungLabel(i)}"><b>${size}</b><span>${caption}</span>${done}</button>`;
     })
     .join('');
+}
+
+// The sheet that asks how nervous you are before you walk on.
+export function openPrep() {
+  const minutes = session.sec / 60;
+  $('tonight').textContent =
+    `${rungLabel(session.rung)} · ${capitalise(session.mood)} crowd · ${minutes} min.`;
+  $('moodHint').textContent = MOODS[session.mood].hint;
+  hide($('setup'));
+  show($('prep'));
+}
+
+export function closePrep() {
+  hide($('prep'));
+  show($('setup'));
 }
 
 // Wire up the controls that only change the setup itself.
@@ -35,7 +53,6 @@ export function bindSetup() {
     if (!b) return;
     session.mood = b.dataset.mood;
     setSegment('moods', 'mood', session.mood);
-    $('moodHint').textContent = MOODS[session.mood].hint;
   });
 
   $('times').addEventListener('click', (e) => {
@@ -54,7 +71,11 @@ export function bindSetup() {
   });
 
   $('topic').addEventListener('input', () => stage.theatre?.setTopic(topic()));
+  $('topic').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') openPrep();
+  });
   $('before').addEventListener('input', () => {
     $('beforeVal').textContent = $('before').value;
   });
+  $('prepBack').addEventListener('click', closePrep);
 }

@@ -11,9 +11,9 @@ import { session, stage } from './state.js';
 import { buildCrowd, chatterLevel } from './session/crowd.js';
 import { direct } from './session/director.js';
 import { walkOn, finishTalk, backToSetup } from './session/talk.js';
-import { bindSetup, renderRungs, topic } from './ui/setup.js';
+import { bindSetup, renderRungs, topic, openPrep } from './ui/setup.js';
 import { updateHud, updateMeter, toggleStats } from './ui/hud.js';
-import { bindReport, saveReport } from './ui/report.js';
+import { bindReport, saveReport, showReport } from './ui/report.js';
 import { $, toast, show, hide } from './ui/dom.js';
 import { previewRung, installDebugConsole } from './debug.js';
 import { damp } from './util.js';
@@ -37,13 +37,14 @@ async function buildTheatre() {
 function bindButtons() {
   bindSetup();
   bindReport();
-  $('go').addEventListener('click', walkOn);
+  $('go').addEventListener('click', openPrep);
+  $('goStage').addEventListener('click', walkOn);
   $('finish').addEventListener('click', finishTalk);
   $('toggleStats').addEventListener('click', toggleStats);
   $('again').addEventListener('click', () => {
     saveReport();
     hide($('report'));
-    walkOn();
+    openPrep();
   });
   $('changeSetup').addEventListener('click', () => {
     saveReport();
@@ -150,6 +151,21 @@ async function init() {
   }
   session.phase = 'setup';
   show($('setup'));
+  if (location.hash.includes('prep')) openPrep();
+  if (location.hash.includes('hud')) previewHud();
+  if (location.hash.includes('report')) previewReport();
+}
+
+// Design previews for the panels you normally only see mid-talk (#hud, #report).
+function previewHud() {
+  hide($('setup'));
+  $('cueTopic').textContent = topic();
+  show($('hud'));
+}
+function previewReport() {
+  hide($('setup'));
+  Object.assign(session, { elapsed: 95, longestPause: 3.2, speakMs: 71000 });
+  showReport();
 }
 
 init();
