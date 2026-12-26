@@ -14,7 +14,8 @@ Open http://localhost:8000 in Chrome or Edge. There's no build step: edit a file
 
 Handy addresses while developing:
 
-- `#view-4` skips the setup panel and opens the theatre with 100 people watching you (`#view-1` to `#view-4`).
+- `#view-4` skips the setup and opens the theatre with 100 people watching you (`#view-1` to `#view-4`).
+- `#prep`, `#hud` and `#report` open the "Before you go on" card, the live stats and a sample report, for working on their design.
 - `#debug` shows console messages on screen. You can combine them: `#view-2&debug`.
 
 ## Where things live
@@ -26,7 +27,7 @@ Handy addresses while developing:
 | `js/people/`   | Loading avatars and animations, aiming heads and eyes, one person, the crowd |
 | `js/audio/`    | The audio graph, crowd sounds, microphone, PA voice effect, speech-to-text   |
 | `js/session/`  | The talk flow, the audience director, metrics and saved progress             |
-| `js/ui/`       | DOM helpers, the setup panel, live stats and the report                      |
+| `js/ui/`       | DOM helpers, the setup console and card, live stats and the report           |
 | `js/config.js` | Talk topics and crowd moods: the easiest place to start                      |
 
 ## Formatting

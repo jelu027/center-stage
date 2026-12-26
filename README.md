@@ -69,7 +69,9 @@ After a longer talk, some of them stand up.
 
 ## How a session works
 
-<img src="docs/setup.jpg" alt="The setup panel over the theatre, with audience size, crowd mood, topic and timer" width="100%">
+<img src="docs/setup.jpg" alt="The theatre with the setup console along the bottom: audience size, crowd, minutes, topic and a Walk on button" width="100%">
+
+Everything starts from the console along the bottom of the stage.
 
 1. **Choose your rung.** An empty hall, then 20, 50 or 100 people. This is your fear ladder.
 2. **Choose the crowd's mood.**
@@ -78,12 +80,17 @@ After a longer talk, some of them stand up.
    | 😊 Friendly | Smile, nod and stay with you, even when you pause |
    | 😐 Realistic | Most listen; a few check their phones if you go quiet |
    | 😴 Tough | Tired and distracted; you have to win them back |
-3. **Pick a topic** (or roll the dice 🎲) and a time from 1 to 5 minutes. Your notes appear on the lectern.
-4. **Rate how nervous you are**, then **walk on stage**. The house lights go down, the chatter stops, and everyone turns to look at you.
+3. **Pick a topic** (or shuffle for a random one) and a time from 1 to 5 minutes. Your notes appear on the lectern.
+4. **Walk on.** A short "Before you go on" card asks how nervous you are, reminds you to put on headphones, and lets you switch the voice effect and word counting on or off. Then **Go on stage**: the house lights go down, the chatter stops, and everyone turns to look at you.
+
+   <img src="docs/before-you-go-on.jpg" alt="The Before you go on card: a nervousness rating from 0 to 10, a headphones reminder and two switches" width="100%">
+
 5. **Talk.** Live stats show your pace, filler words and how much of the crowd is with you. You can hide them if they make you more nervous.
 6. **Take your bow.** You get applause, then a report.
 
 ### The report
+
+<img src="docs/report.jpg" alt="The curtain call report: time speaking, voice on, longest pause, nervousness after the talk and the fear ladder" width="100%">
 
 |                                |                                                                              |
 | ------------------------------ | ---------------------------------------------------------------------------- |
@@ -142,7 +149,7 @@ center-stage/
 │   ├── people/             avatars, animation clips, eye contact, a person, the crowd
 │   ├── audio/              audio graph, crowd sounds, mic, PA voice, speech-to-text
 │   ├── session/            the talk, audience director, metrics, saved progress
-│   └── ui/                 setup panel, live stats, report
+│   └── ui/                 setup console, before-you-go-on card, live stats, report
 ├── assets/                 people, animations, materials, lighting
 ├── tools/                  scripts that download and prepare the assets
 └── docs/                   screenshots for this README
