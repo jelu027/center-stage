@@ -1,0 +1,9 @@
+# Text files use LF everywhere, so diffs stay clean on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Binary assets
+*.jpg binary
+*.png binary
+*.hdr binary
+*.fbx binary
+*.bin binary

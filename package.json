@@ -1,0 +1,21 @@
+{
+  "name": "center-stage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practise public speaking from the stage of a realistic 3D theatre.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jelu027/center-stage.git"
+  },
+  "homepage": "https://jelu027.github.io/center-stage/",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "format": "prettier --write . && python -m black tools",
+    "check": "prettier --check . && python -m black --check tools"
+  },
+  "devDependencies": {
+    "prettier": "3.3.3"
+  }
+}
