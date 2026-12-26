@@ -3,7 +3,7 @@ import { TOPICS, MOODS } from '../config.js';
 import { THEATRE } from '../theatre/index.js';
 import { session, stage } from '../state.js';
 import { isCleared, loadSessions, rungLabel } from '../session/progress.js';
-import { buildCrowd } from '../session/crowd.js';
+import { buildCrowd, seatEveryone } from '../session/crowd.js';
 import { $, setSegment, show, hide } from './dom.js';
 import { pick } from '../util.js';
 
@@ -25,10 +25,12 @@ export function renderRungs() {
 
 // The sheet that asks how nervous you are before you walk on.
 export function openPrep() {
+  seatEveryone();
   const minutes = session.sec / 60;
   $('tonight').textContent =
     `${rungLabel(session.rung)} · ${capitalise(session.mood)} crowd · ${minutes} min.`;
   $('moodHint').textContent = MOODS[session.mood].hint;
+  $('meetRow').hidden = THEATRE.sizes[session.rung] === 0;
   hide($('setup'));
   show($('prep'));
 }

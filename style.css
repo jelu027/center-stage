@@ -667,6 +667,64 @@ input[type='range'] {
   text-underline-offset: 3px;
 }
 
+/* ---------- meeting people before the talk ---------- */
+.meet {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  top: max(18px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.meet.away {
+  opacity: 0;
+  transform: translate(-50%, -12px);
+  pointer-events: none;
+}
+.meet-line {
+  margin: 0;
+  font: 400 18px/1.4 var(--serif);
+  text-wrap: pretty;
+}
+.meet-line.said {
+  font-style: italic;
+}
+.meet-line.said::before {
+  content: '“';
+}
+.meet-line.said::after {
+  content: '”';
+}
+.meet-listen {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 13px;
+}
+.meet-listen .icon {
+  color: var(--velvet);
+}
+.meet-listen .meter {
+  grid-column: 2;
+  margin-top: 0;
+}
+.meet .actions button {
+  padding: 8px 18px;
+}
+
 /* ---------- countdown ---------- */
 .countdown {
   position: fixed;

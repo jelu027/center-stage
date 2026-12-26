@@ -132,6 +132,16 @@
       </div>
 
       <div class="switches">
+        <label class="switch" id="meetRow">
+          <input type="checkbox" id="meetFirst" checked />
+          <span class="track" aria-hidden="true"></span>
+          <span
+            >Meet a few people first
+            <small
+              >A couple of people come down to say hi. Say hi back to warm up your voice.</small
+            >
+          </span>
+        </label>
         <label class="switch">
           <input type="checkbox" id="hearVoice" checked />
           <span class="track" aria-hidden="true"></span>
@@ -154,6 +164,24 @@
         <button type="button" class="primary" id="goStage">Go on stage</button>
       </div>
       <p class="fine">Your microphone only listens while you're on stage. Nothing is recorded.</p>
+    </section>
+
+    <!-- Meeting a few people before the talk -->
+    <section id="meet" class="meet panel away" hidden aria-live="polite">
+      <p class="kicker" id="meetWho">Before you start</p>
+      <p class="meet-line" id="meetLine"></p>
+      <div class="meet-listen" id="meetListen" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+        </svg>
+        <span id="meetPrompt"></span>
+        <div class="meter"><i id="meetMeter"></i></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="ghost" id="meetSkip">Skip</button>
+        <button type="button" class="primary" id="meetNext">Next</button>
+      </div>
     </section>
 
     <!-- Countdown -->

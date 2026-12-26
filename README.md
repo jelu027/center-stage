@@ -51,8 +51,11 @@ Real-looking people sit in velvet seats, breathe, shift around, and make eye con
 **🎙️ You hear yourself in the hall.**
 Your voice comes back through the theatre's PA, with the mic's tone, a slight delay from the speakers, and a long hall echo.
 
+**👋 You meet some of them first.**
+Before you start, a couple of people from the front row walk down to the stage, introduce themselves and wait for you to say hi back into the mic.
+
 **📱 They react to you.**
-They nod while you talk. Go quiet for too long and some drift to their phones, look around, cough or yawn.
+They nod while you talk. Go quiet for too long and some drift to their phones, look around, cough or yawn. In a tougher crowd, a phone goes off or someone gets up and walks out the side door.
 
 **👏 They clap when you finish.**
 After a longer talk, some of them stand up.
@@ -78,10 +81,10 @@ Everything starts from the console along the bottom of the stage.
    | Mood | What they do |
    |---|---|
    | 😊 Friendly | Smile, nod and stay with you, even when you pause |
-   | 😐 Realistic | Most listen; a few check their phones if you go quiet |
-   | 😴 Tough | Tired and distracted; you have to win them back |
+   | 😐 Realistic | Most listen; a few check their phones if you go quiet, and a phone might go off |
+   | 😴 Tough | Tired and distracted; phones go off, someone may walk out, and you have to win them back |
 3. **Pick a topic** (or shuffle for a random one) and a time from 1 to 5 minutes. Your notes appear on the lectern.
-4. **Walk on.** A short "Before you go on" card asks how nervous you are, reminds you to put on headphones, and lets you switch the voice effect and word counting on or off. Then **Go on stage**: the house lights go down, the chatter stops, and everyone turns to look at you.
+4. **Walk on.** A short "Before you go on" card asks how nervous you are, reminds you to put on headphones, and lets you switch meeting people, the voice effect and word counting on or off. Then **Go on stage**: a couple of people come down to say hi (say hi back to warm up your voice), then the house lights go down, the chatter stops, and everyone turns to look at you.
 
    <img src="docs/before-you-go-on.jpg" alt="The Before you go on card: a nervousness rating from 0 to 10, a headphones reminder and two switches" width="100%">
 
@@ -126,15 +129,15 @@ Add `#view-4` to the address (or `#view-2`, `#view-3`) to jump straight onto the
 
 No framework and no build step: plain HTML, CSS and JavaScript modules.
 
-| Part        | How                                                                                                                                                 |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3D          | [three.js](https://threejs.org) with physically based materials, tone mapping and photographed lighting from a real theatre                         |
-| People      | 20 rigged [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, each cloned with its own skeleton                                  |
-| Movement    | Seated idle, look-around, yawn, cough, phone and clapping clips, with reactions layered on the upper body over a seated lower body                  |
-| Eye contact | Neck, head and eye bones aimed at you every frame, on top of the animation                                                                          |
-| Sound       | Web Audio: crowd murmur, coughs, applause and a convolution reverb for the hall; your mic runs through EQ, compression and delay to sound like a PA |
-| Speech      | The browser's Web Speech API for words, pace and filler words                                                                                       |
-| Progress    | Your session scores, saved in your browser only                                                                                                     |
+| Part        | How                                                                                                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3D          | [three.js](https://threejs.org) with physically based materials, tone mapping and photographed lighting from a real theatre                                                               |
+| People      | 20 rigged [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, each cloned with its own skeleton                                                                        |
+| Movement    | Seated idle, look-around, yawn, cough, phone and clapping clips, with reactions layered on the upper body over a seated lower body; walking, waving and chatting for people on their feet |
+| Eye contact | Neck, head and eye bones aimed at you every frame, on top of the animation                                                                                                                |
+| Sound       | Web Audio: crowd murmur, coughs, applause and a convolution reverb for the hall; your mic runs through EQ, compression and delay to sound like a PA                                       |
+| Speech      | The browser's Web Speech API for words, pace and filler words                                                                                                                             |
+| Progress    | Your session scores, saved in your browser only                                                                                                                                           |
 
 ```
 center-stage/
