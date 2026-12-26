@@ -5,7 +5,7 @@ export const session = {
   rung: 2, // index into THEATRE.sizes
   mood: 'friendly',
   sec: 120, // target length of the talk
-  phase: 'loading', // loading | setup | countdown | live | applause | report
+  phase: 'loading', // loading | setup | meet | countdown | live | applause | report
   start: 0,
   elapsed: 0,
   hadSpeech: false,
@@ -16,6 +16,10 @@ export const session = {
   srOn: false, // speech recognition running
   nextCough: 15,
   nextYawn: 20,
+  nextRing: Infinity,
+  nextLeave: Infinity,
+  phones: 0, // phones that went off during the talk
+  walkouts: 0, // people who walked out
   level: 0, // smoothed mic level
   live: 0, // 0 = house lights up, 1 = stage lights, eased
   liveGoal: 0,

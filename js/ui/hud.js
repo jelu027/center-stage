@@ -11,7 +11,7 @@ export function updateMeter(level) {
 
 export function updateHud() {
   $('clock').textContent = formatTime(session.elapsed);
-  const people = stage.people;
+  const people = stage.people.filter((p) => !p.away);
   const watching = people.filter((p) => p.mode === 'watch').length;
   $('crowd').textContent = people.length ? `${Math.round((watching / people.length) * 100)}%` : '–';
 

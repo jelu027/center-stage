@@ -56,6 +56,13 @@ function statTiles(stats) {
       stats.fillersPerMinute > MANY_FILLERS ? 'warn' : 'good',
     ]);
   }
+  const thrown = [
+    s.phones && `${s.phones} phone${s.phones > 1 ? 's' : ''}`,
+    s.walkouts && `${s.walkouts} walk-out${s.walkouts > 1 ? 's' : ''}`,
+  ].filter(Boolean);
+  if (thrown.length) {
+    tiles.push(['Interruptions', String(s.phones + s.walkouts), thrown.join(', '), 'good']);
+  }
   return tiles
     .map(
       ([label, value, sub, tone]) =>

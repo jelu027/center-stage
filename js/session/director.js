@@ -1,13 +1,17 @@
-// The audience director: decides who watches you, who drifts off, who coughs and who yawns.
+// The audience director: decides who watches you, who drifts off, who coughs and who yawns,
+// whose phone goes off and who walks out.
 import { MOODS } from '../config.js';
 import { session, stage } from '../state.js';
 import { micOn } from '../audio/mic.js';
 import { cough } from '../audio/effects.js';
 import { speechStats } from './metrics.js';
+import { phoneGoesOff, walkOut } from './interruptions.js';
 import { damp, pick, clamp } from '../util.js';
 
 const SILENCE_SECONDS = 5; // quiet this long and attention starts to drift
 const FILLERS_PER_MINUTE = 8; // more than this and a realistic crowd notices
+const FIDGET_SECONDS = 45; // how often each person shifts in their seat, on average
+const MIN_CROWD_TO_LEAVE = 20;
 
 // Before the talk: chatting with neighbours, phones out, a few already looking at you.
 function preShow() {
@@ -33,6 +37,9 @@ function randomMoments(mood, dt) {
   if (stage.speaking) {
     for (const p of people) if (Math.random() < dt * 0.025) p.nod();
   }
+  for (const p of people) {
+    if (p.mode !== 'clap' && Math.random() < dt / FIDGET_SECONDS) p.playOnce('fidget');
+  }
   if (mood.cough && session.elapsed > session.nextCough) {
     const p = pick(people);
     if (p.playOnce('cough')) cough(clamp(p.seat.x / 6, -0.9, 0.9));
@@ -42,11 +49,19 @@ function randomMoments(mood, dt) {
     pick(people).playOnce('yawn');
     session.nextYawn = session.elapsed + mood.yawn + Math.random() * 10;
   }
+  if (mood.ring && session.elapsed > session.nextRing) {
+    phoneGoesOff();
+    session.nextRing = session.elapsed + mood.ring * (0.7 + Math.random() * 0.6);
+  }
+  if (mood.leave && session.elapsed > session.nextLeave) {
+    if (session.walkouts < mood.maxLeave && people.length >= MIN_CROWD_TO_LEAVE) walkOut();
+    session.nextLeave = session.elapsed + mood.leave * (0.8 + Math.random() * 0.6);
+  }
 }
 
 export function direct(dt) {
   const { phase } = session;
-  if (phase === 'setup' || phase === 'loading') {
+  if (phase === 'setup' || phase === 'loading' || phase === 'meet') {
     preShow();
     return;
   }

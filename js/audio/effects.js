@@ -1,4 +1,5 @@
-// Sounds of the crowd and the hall: chatter, coughs, applause and the time-up chime.
+// Sounds of the crowd and the hall: chatter, coughs, applause, phones going off,
+// a door swinging shut and the time-up chime.
 import { context, noiseBuffer, out, whenReady } from './context.js';
 
 let murmurGain = null;
@@ -112,4 +113,69 @@ export function chime() {
   out(g);
   osc.start(t0);
   osc.stop(t0 + 1.05);
+}
+
+// One beep or note of a phone, into `bus`.
+function tone(bus, freq, at, dur, type = 'sine') {
+  const ctx = context();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(1, at + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  osc.connect(g).connect(bus);
+  osc.start(at);
+  osc.stop(at + dur + 0.02);
+}
+
+// The ways a phone can go off: an old-style ring, an alarm, a ringtone.
+const PHONES = {
+  ring(bus, t0, seconds) {
+    for (let t = 0; t < seconds; t += 2) {
+      for (let k = 0; k < 20; k++)
+        tone(bus, k % 2 ? 1600 : 1300, t0 + t + k * 0.05, 0.05, 'square');
+    }
+  },
+  alarm(bus, t0, seconds) {
+    for (let t = 0; t < seconds; t += 1) {
+      for (let k = 0; k < 4; k++) tone(bus, 2100, t0 + t + k * 0.13, 0.08, 'square');
+    }
+  },
+  tune(bus, t0, seconds) {
+    const notes = [1047, 1319, 1568, 1319, 1175, 1568];
+    for (let t = 0, i = 0; t < seconds; t += 0.18, i++) {
+      tone(bus, notes[i % notes.length], t0 + t, 0.22);
+      tone(bus, notes[i % notes.length] * 4, t0 + t, 0.05); // the "tick" of a marimba
+    }
+  },
+};
+export const PHONE_KINDS = Object.keys(PHONES);
+
+// A phone going off somewhere in the crowd for up to `seconds`. Returns a function that silences it.
+export function phone(kind, { pan = 0, level = 0.05, seconds = 4 } = {}) {
+  const ctx = context();
+  if (!ctx) return () => {};
+  const bus = ctx.createGain();
+  // a phone speaker is small and tinny
+  const tinny = ctx.createBiquadFilter();
+  tinny.type = 'highpass';
+  tinny.frequency.value = 600;
+  const level0 = ctx.createGain();
+  level0.gain.value = level;
+  const panner = ctx.createStereoPanner();
+  panner.pan.value = pan;
+  bus.connect(tinny).connect(level0).connect(panner);
+  out(panner);
+  const t0 = ctx.currentTime + 0.05;
+  (PHONES[kind] || PHONES.ring)(bus, t0, seconds);
+  return () => level0.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+}
+
+// A heavy door swinging shut at the side of the hall.
+export function doorClose(pan = 0) {
+  if (!context()) return;
+  burst({ freq: 110, q: 0.8, dur: 0.45, peak: 0.16, pan });
+  burst({ freq: 900, q: 3, dur: 0.06, peak: 0.03, pan, when: 0.01 }); // the latch
 }
