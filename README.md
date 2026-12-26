@@ -24,6 +24,10 @@ Stand behind the lectern, look out at a hundred faces, and practise until it sto
 
 </div>
 
+> [!IMPORTANT]
+> ### 🎧 Wear headphones
+> Center Stage plays your own voice back through the theatre's PA and hall echo. **On laptop or desktop speakers, the microphone picks up that sound and feeds back into a squeal.** Use wired or Bluetooth headphones (earbuds are fine). If feedback does start, the site turns the voice effect off by itself, and you can also untick *"Hear your voice in the room"* before you start.
+
 ---
 
 ## Why
@@ -91,10 +95,7 @@ A rung counts as **cleared** after two talks where you finish at 3/10 nervous or
 
 ## Try it
 
-**Online:** open **[jelu027.github.io/center-stage](https://jelu027.github.io/center-stage/)** in Chrome or Edge, put on headphones, and allow the microphone when asked.
-
-> [!TIP]
-> Use **headphones**. With laptop speakers, the mic hears its own echo and squeals. If that happens, the site turns the effect off by itself.
+**Online:** open **[jelu027.github.io/center-stage](https://jelu027.github.io/center-stage/)** in Chrome or Edge, **put on your headphones** 🎧, and allow the microphone when asked.
 
 > [!NOTE]
 > The theatre loads about 35 MB of people, materials and lighting the first time. The full house of 100 is the heaviest rung; on a laptop without a graphics card, start with 20 or 50.

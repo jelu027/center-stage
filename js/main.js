@@ -141,6 +141,7 @@ async function walkOn() {
   let beats;
   if (n === 0) beats = ['The room is yours', '3', '2', '1'];
   else beats = ['The house lights go down…', 'Everyone looks up', '3', '2', '1'];
+  if ($('hearVoice').checked) beats.unshift('Headphones on?');
   for (const b of beats) {
     txt.textContent = b; txt.className = b.length > 2 ? 'small' : '';
     txt.style.animation = 'none'; void txt.offsetWidth; txt.style.animation = '';

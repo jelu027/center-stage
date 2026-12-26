@@ -59,6 +59,14 @@ h2 { font: 900 44px/0.95 var(--display); text-transform: uppercase; margin: -6px
 .loadbar { width: min(320px, 80vw); height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
 .loadbar i { display: block; height: 100%; width: 0%; background: var(--gold); transition: width .2s; }
 
+.headphones { display: flex; gap: 12px; align-items: center; background: rgba(242,181,68,.12); border: 1px solid rgba(242,181,68,.45); border-radius: 14px; padding: 11px 13px; }
+.headphones svg { width: 30px; height: 30px; flex: none; color: var(--gold); }
+.headphones div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.headphones b { font: 800 18px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--gold); }
+.headphones span { font-size: 12.5px; color: var(--text); opacity: .85; }
+.loading .phones { display: flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 600; margin-top: 6px; }
+.loading .phones svg { width: 20px; height: 20px; }
+
 .seg { display: flex; background: var(--glass-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 3px; }
 .seg button { flex: 1; background: none; border: 0; border-radius: 9px; padding: 7px 4px; font-weight: 600; font-size: 13px; color: var(--muted); }
 .seg button.on { background: var(--text); color: var(--ink); }
